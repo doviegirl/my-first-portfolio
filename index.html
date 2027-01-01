@@ -1,13 +1,326 @@
-<IDOCTYPE html>
-  <html>
-    <head>
-      <title>Dovie's Protofolio</title/
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOVIE | CYBER UNIVERSE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#030817;color:#eafaff;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+:root{--cyan:#00f5e1;--blue:#579cff;--purple:#b56aff}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 50% 55%,#182b64 0%,transparent 55%),
+ radial-gradient(circle at 80% 20%,#24114c 0%,transparent 35%),
+ linear-gradient(#00eaff12 1px,transparent 1px),
+ linear-gradient(90deg,#00eaff12 1px,transparent 1px);
+ background-size:auto,auto,45px 45px,45px 45px;
+}
+.stars{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 15% 20%,white,transparent),
+ radial-gradient(2px 2px at 80% 30%,white,transparent),
+ radial-gradient(2px 2px at 60% 70%,#00f5e1,transparent),
+ radial-gradient(2px 2px at 30% 85%,white,transparent);
+ background-size:250px 250px;
+}
+header{
+ padding:22px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #00f5e144;
+ background:#030817bb;
+}
+.logo{color:var(--cyan);font-weight:bold;letter-spacing:4px}
+nav{display:flex;gap:20px}
+nav a{font-size:11px;color:#c4d5e8;text-decoration:none}
+nav a:hover{color:var(--cyan)}
+.hero{padding:35px 4% 60px;text-align:center}
+.tag{color:var(--cyan);font-size:10px;letter-spacing:4px}
+h1{font-size:clamp(32px,6vw,64px);margin:15px 0}
+h1 span{color:var(--cyan);text-shadow:0 0 25px #00f5e1}
+.subtitle{color:#a9bdd5;font-size:13px}
+.universe{
+ max-width:1150px;height:720px;margin:30px auto 0;
+ position:relative;border:1px solid #00e8e555;
+ border-radius:25px;overflow:hidden;
+ background:radial-gradient(ellipse at center,#172d5a88,transparent 70%);
+ box-shadow:0 0 35px #00e8e122,inset 0 0 40px #00e8e111;
+}
+.orbit{
+ position:absolute;left:50%;top:57%;
+ width:570px;height:260px;transform:translate(-50%,-50%) rotate(-12deg);
+ border:2px solid #00e8e866;border-radius:50%;
+ box-shadow:0 0 25px #00e8e855;
+}
+.orbit.two{
+ width:720px;height:340px;transform:translate(-50%,-50%) rotate(15deg);
+ border-color:#a35bff66;
+}
+.orbit.three{
+ width:850px;height:420px;transform:translate(-50%,-50%) rotate(-24deg);
+ border-color:#579cff55;
+}
+.panel{
+ position:absolute;width:235px;min-height:155px;
+ padding:13px;text-align:left;
+ background:linear-gradient(145deg,#152b56ee,#071326ee);
+ border:1px solid #64caffaa;border-radius:12px;
+ box-shadow:0 0 22px #4caaff44,inset 0 0 20px #8a69ff22;
+ backdrop-filter:blur(12px);
+}
+.panel:before{
+ content:"";display:block;height:3px;
+ background:linear-gradient(90deg,var(--cyan),var(--purple));
+ margin:-13px -13px 13px;border-radius:12px 12px 0 0;
+}
+.panel h3{font-size:12px;color:var(--cyan);margin-bottom:10px}
+.panel p{font-size:10px;color:#b7c8e2;line-height:1.7}
+.panel small{font-size:9px;color:#a7a9ff}
+.chart{
+ height:55px;margin:10px 0;
+ display:flex;align-items:end;gap:7px;
+ border-bottom:1px solid #76caff66;
+}
+.chart i{
+ display:block;width:14px;border-radius:4px 4px 0 0;
+ background:linear-gradient(var(--cyan),#615cff);
+ box-shadow:0 0 9px #00e8e877;
+}
+.chart i:nth-child(1){height:25px}
+.chart i:nth-child(2){height:42px}
+.chart i:nth-child(3){height:30px}
+.chart i:nth-child(4){height:49px}
+.chart i:nth-child(5){height:37px}
+.p1{top:5%;left:4%;transform:rotate(-4deg)}
+.p2{top:5%;right:4%;transform:rotate(4deg);border-color:#bd80ff}
+.p3{bottom:7%;left:4%;transform:rotate(3deg)}
+.p4{bottom:7%;right:4%;transform:rotate(-4deg);border-color:#bd80ff}
+.p5{
+ top:36%;left:50%;transform:translateX(-50%);
+ width:200px;min-height:100px;text-align:center;
+ border-color:var(--purple);
+}
+.p5 h3{color:#d7aaff}
+.code{
+ position:absolute;top:32%;left:3%;width:205px;
+ padding:14px;text-align:left;background:#050d1d;
+ border:1px solid #00f5e1;border-radius:9px;
+ box-shadow:0 0 22px #00f5e144;
+ z-index:4;
+}
+.code h3{font-size:10px;color:var(--cyan);margin-bottom:12px}
+.code pre{font-size:9px;line-height:1.9;color:#a9c8df;white-space:pre-wrap}
+.code b{color:#00f5b8;font-weight:normal}
+.laptop{
+ position:absolute;z-index:5;left:50%;top:59%;
+ transform:translate(-50%,-50%);width:310px;
+}
+.screen{
+ height:190px;padding:14px;border:3px solid #9bdcff;
+ border-radius:12px 12px 5px 5px;
+ background:linear-gradient(140deg,#101c40,#030a19);
+ box-shadow:0 0 30px #00dfff88;
+}
+.screen-top{color:var(--cyan);font-size:9px;text-align:left}
+.screen h2{font-size:22px;margin:30px 0 8px;color:white}
+.screen p{font-size:10px;color:#a7c5df}
+.screen span{color:var(--cyan)}
+.laptop-base{
+ height:17px;margin:0 -18px;
+ background:linear-gradient(#d6eaff,#526a9d,#172443);
+ clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+ box-shadow:0 8px 22px #00dfff77;
+}
+.status{
+ position:absolute;bottom:15px;left:50%;transform:translateX(-50%);
+ width:65%;padding:10px;border:1px solid #00e8e177;
+ border-radius:8px;background:#06152b;
+ color:#a9c8df;font-size:9px;letter-spacing:2px;
+}
+.status span{color:#00ffc3}
+section{padding:65px 8%}
+.heading small{color:var(--cyan);letter-spacing:3px;font-size:10px}
+.heading h2{margin:12px 0 20px;font-size:27px}
+.about{max-width:700px;color:#b7c8dc;line-height:2;font-size:14px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.project{
+ padding:20px;background:#0b1730;border:1px solid #00e8e166;
+ border-radius:10px;
+}
+.project small{color:var(--cyan)}
+.project h3{margin:12px 0;font-size:15px}
+.project p{font-size:12px;color:#b7c8dc;line-height:1.7}
+.contact{text-align:center}
+.contact p{color:#b7c8dc}
+.contact a{
+ display:inline-block;margin-top:20px;padding:13px 24px;
+ color:#00121a;background:var(--cyan);text-decoration:none;
+ font-size:11px;font-weight:bold;
+}
+footer{text-align:center;padding:25px;border-top:1px solid #00e8e144;color:#91a8c1;font-size:10px;letter-spacing:3px}
+@media(max-width:700px){
+ header{flex-direction:column;gap:15px}
+ nav{gap:12px;flex-wrap:wrap;justify-content:center}
+ .universe{height:auto;min-height:1100px;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 12px}
+ .orbit{display:none}
+ .panel,.code,.laptop,.p5{
+ position:relative;top:auto;left:auto;right:auto;bottom:auto;
+ transform:none;width:100%;max-width:330px;
+ }
+ .p5{order:3}
+ .code{order:4}
+ .laptop{order:5;margin:12px 0 35px}
+ .p1{order:1}.p2{order:2}.p3{order:6}.p4{order:7}
+ .status{position:relative;bottom:auto;left:auto;transform:none;width:100%;order:8;text-align:center}
+ .projects{grid-template-columns:1fr}
+ section{padding:45px 7%}
+}
+</style>
+</head>
 <body>
+<div class="stars"></div>
 
-  <h1>Hello, i'm Dovie!</h1>
-  <p>Welcome to my first website.</p>
-  <p>i'm learning programming.</p>
+<header>
+ <div class="logo">DOVIE // SYSTEMS</div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#systems">SYSTEMS</a>
+  <a href="#projects">PROJECTS</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
 
+<main>
+<div class="hero" id="home">
+ <div class="tag">WELCOME TO MY DIGITAL UNIVERSE</div>
+ <h1>DOVIE <span>CYBER SPACE</span></h1>
+ <p class="subtitle">Multiple systems. One connected universe. A vision beyond limits.</p>
+
+ <div class="universe" id="systems">
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
+
+  <div class="panel p1">
+   <h3>NEURA AI // INTELLIGENCE</h3>
+   <p>Artificial intelligence and neural network exploration.</p>
+   <div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+   <small>AI RESEARCH MODULE</small>
+  </div>
+
+  <div class="panel p2">
+   <h3>CYBERNET // WEB SYSTEM</h3>
+   <p>Digital platforms, web development and connected technology.</p>
+   <div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+   <small>WEB DEVELOPMENT</small>
+  </div>
+
+  <div class="panel p3">
+   <h3>QUANTUM UI // DESIGN</h3>
+   <p>Futuristic interfaces and advanced digital experiences.</p>
+   <div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+   <small>INTERFACE SYSTEM</small>
+  </div>
+
+  <div class="panel p4">
+   <h3>ASTRA CLOUD // NETWORK</h3>
+   <p>Exploring cloud systems and digital infrastructure.</p>
+   <div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+   <small>CLOUD EXPLORATION</small>
+  </div>
+
+  <div class="panel p5">
+   <h3>✧ AI CORE ✧</h3>
+   <p>Intelligence • Innovation • Technology</p>
+  </div>
+
+  <div class="code">
+   <h3>◈ DOVIE // CODE TERMINAL</h3>
+   <pre>
+01 // INITIALIZE
+02 const creator =
+   <b>"Dovie"</b>;
+03
+04 connect(NEURA);
+05 connect(CYBERNET);
+06 connect(QUANTUM);
+07 connect(ASTRA);
+08
+09 system.status =
+   <b>"ONLINE"</b>;
+10 // BUILD FUTURE
+   </pre>
+  </div>
+
+  <div class="laptop">
+   <div class="screen">
+    <div class="screen-top">◈ DOVIE CORE SYSTEM</div>
+    <h2>CREATE.<br><span>INNOVATE.</span> BUILD.</h2>
+    <p>Welcome to the next digital dimension.</p>
+   </div>
+   <div class="laptop-base"></div>
+  </div>
+
+  <div class="status">
+   NETWORK STATUS: <span>● CONNECTED</span>
+   &nbsp; // &nbsp; DOVIE CORE
+  </div>
+ </div>
+</div>
+
+<section id="about">
+ <div class="heading">
+  <small>01 // CREATOR PROFILE</small>
+  <h2>ABOUT DOVIE</h2>
+ </div>
+ <p class="about">
+  I am Dovie, an aspiring technology creator learning web development
+  and exploring artificial intelligence. My vision is to understand
+  digital systems and build innovative technology.
+ </p>
+</section>
+
+<section id="projects">
+ <div class="heading">
+  <small>02 // DIGITAL ARCHIVE</small>
+  <h2>PROJECT DATABASE</h2>
+ </div>
+ <div class="projects">
+  <div class="project">
+   <small>PROJECT 001</small>
+   <h3>MY FIRST WEBSITE</h3>
+   <p>My first step into web development.</p>
+  </div>
+  <div class="project">
+   <small>PROJECT 002</small>
+   <h3>AI EXPLORATION</h3>
+   <p>Learning about artificial intelligence and its possibilities.</p>
+  </div>
+  <div class="project">
+   <small>PROJECT 003</small>
+   <h3>COMING SOON</h3>
+   <p>More digital creations are on the way.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="heading">
+  <small>03 // CONNECTION PORT</small>
+  <h2>CONNECT TO DOVIE</h2>
+ </div>
+ <p>Follow my journey into technology.</p>
+ <a href="https://github.com/doviegirl">VISIT MY GITHUB</a>
+</section>
+</main>
+
+<footer>DOVIE // CYBER UNIVERSE</footer>
 </body>
 </html>
